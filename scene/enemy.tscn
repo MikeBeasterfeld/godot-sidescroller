@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://btnd5wh3pd7p4"]
+
+[ext_resource type="Script" path="res://scripts/Enemy.gd" id="1_kiopi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aejkl"]
+size = Vector2(16, 16)
+
+[node name="Enemy" type="CharacterBody2D"]
+position = Vector2(-98, 60)
+script = ExtResource("1_kiopi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_aejkl")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+color = Color(0, 0, 0, 1)
+
+[node name="RayCast2DLeft" type="RayCast2D" parent="."]
+position = Vector2(-8, 6)
+target_position = Vector2(0, 7)
+collide_with_areas = true
+
+[node name="RayCast2DRight" type="RayCast2D" parent="."]
+position = Vector2(8, 6)
+target_position = Vector2(0, 7)
